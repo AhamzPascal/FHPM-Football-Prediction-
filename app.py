@@ -79,10 +79,14 @@ with tab1:
     st.subheader("Upcoming fixtures")
     if st.button("Load fixtures", type="primary"):
         try:
-            params = {"from": str(from_date), "to": str(to_date)}
-            if league_id.strip():
+            params = {
+                "from": from_date.strftime("%Y-%m-%d"),
+                "to": to_date.strftime("%Y-%m-%d"),
+    "season": int(season)
+}
+
+           if league_id.strip():
                 params["league"] = int(league_id)
-                params["season"] = int(season)
             fixtures = api_get("fixtures", params)
             rows = []
             for item in fixtures:
